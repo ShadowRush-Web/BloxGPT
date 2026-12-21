@@ -4,30 +4,50 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>BloxBot AI</title>
+  <title>BloxBot AI - Roblox Assistant</title>
   <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
 </head>
 <body>
-  <header>
-    <h2>🤖 BloxBot AI</h2>
-    <span>Roblox Assistant</span>
-  </header>
+  <div class="app">
+    <header>
+      <div class="logo">🤖</div>
+      <div>
+        <h1>BloxBot AI</h1>
+        <p>Your Roblox gaming assistant</p>
+      </div>
+      <span class="online">ONLINE</span>
+    </header>
 
-  <main>
-    <h1>Welcome to BloxBot!</h1>
-    <p>Your Roblox question-answering assistant.</p>
+    <main id="chat-box" aria-live="polite">
+      <div class="message bot-message">
+        <div class="avatar">🤖</div>
+        <div class="bubble">
+          Hey! I'm BloxBot AI! 🎮 Ask me anything about Roblox,
+          Roblox Studio, scripting, games, and more!
+        </div>
+      </div>
+    </main>
 
-    <div id="chat">
-      <div class="bot">Hey! Ask me anything about Roblox! 🎮</div>
+    <div class="suggestions">
+      <button data-question="How do I make a kill brick in Roblox Studio?">Kill brick</button>
+      <button data-question="How do I make a leaderboard?">Leaderboard</button>
+      <button data-question="What is Blox Fruits?">Blox Fruits</button>
     </div>
 
     <form id="chat-form">
-      <input id="user-input" placeholder="Ask a Roblox question..." required>
-      <button type="submit">Send</button>
+      <input
+        id="user-input"
+        type="text"
+        placeholder="Ask BloxBot anything about Roblox..."
+        autocomplete="off"
+      >
+      <button id="send-button" type="submit">➤</button>
     </form>
-  </main>
 
-  <script src="script.js"></script>
+    <footer>
+      BloxBot AI • An independent Roblox fan project
+    </footer>
+  </div>
 </body>
 </html>
-
