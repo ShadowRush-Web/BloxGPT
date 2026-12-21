@@ -1,166 +1,248 @@
 
-const robloxKnowledge = [
+const knowledge = [
   {
-    keywords: ["robux", "get robux", "free robux"],
-    answer: "Robux is Roblox's virtual currency. You can buy it through official Roblox channels or earn it through eligible creator features. NEVER use Robux generators or websites promising free Robux!"
+    keywords: ["kill brick", "killbrick", "kill part"],
+    answer: `HOW TO MAKE A KILL BRICK IN ROBLOX STUDIO 🔥
+
+1. Open Roblox Studio.
+2. Create a Part.
+3. Select the Part.
+4. Insert a Script inside it.
+5. Delete the default code.
+6. Paste this:
+
+script.Parent.Touched:Connect(function(hit)
+    local humanoid = hit.Parent:FindFirstChildOfClass("Humanoid")
+
+    if humanoid then
+        humanoid.Health = 0
+    end
+end)
+
+7. Press Play.
+8. Touch the brick to test it!
+
+TIP: Change the Part's color to red to make it look dangerous!` 
   },
   {
-    keywords: ["blox fruits", "fruit"],
-    answer: "Blox Fruits is an adventure game inspired by One Piece! You can collect fruits, unlock abilities, fight bosses, explore islands, and level up. Different fruits have different powers."
+    keywords: ["leaderboard", "leader stats"],
+    answer: `HOW TO MAKE A LEADERBOARD:
+
+1. Open Roblox Studio.
+2. Insert a Script into ServerScriptService.
+3. Paste this code:
+
+game.Players.PlayerAdded:Connect(function(player)
+    local stats = Instance.new("Folder")
+    stats.Name = "leaderstats"
+    stats.Parent = player
+
+    local coins = Instance.new("IntValue")
+    coins.Name = "Coins"
+    coins.Value = 0
+    coins.Parent = stats
+end)
+
+Players will now have a Coins leaderboard!`
   },
   {
-    keywords: ["adopt me", "pets"],
-    answer: "Adopt Me! is a popular Roblox pet and roleplay game. You can hatch eggs, collect pets, trade, decorate your house, and explore with friends."
+    keywords: ["speed", "walk speed"],
+    answer: `HOW TO CHANGE PLAYER SPEED:
+
+Put a Script inside ServerScriptService:
+
+game.Players.PlayerAdded:Connect(function(player)
+    player.CharacterAdded:Connect(function(character)
+        local humanoid = character:WaitForChild("Humanoid")
+        humanoid.WalkSpeed = 32
+    end)
+end)
+
+The normal Roblox WalkSpeed is 16. This changes it to 32!`
+  },
+  {
+    keywords: ["jump power", "high jump"],
+    answer: `HOW TO MAKE PLAYERS JUMP HIGHER:
+
+Put a Script inside ServerScriptService:
+
+game.Players.PlayerAdded:Connect(function(player)
+    player.CharacterAdded:Connect(function(character)
+        local humanoid = character:WaitForChild("Humanoid")
+        humanoid.UseJumpPower = true
+        humanoid.JumpPower = 100
+    end)
+end)
+
+Try changing 100 to another number!`
+  },
+  {
+    keywords: ["blox fruits"],
+    answer: "Blox Fruits is an adventure game inspired by One Piece. Explore islands, collect fruits, unlock abilities, fight bosses, and level up your character!"
+  },
+  {
+    keywords: ["adopt me"],
+    answer: "Adopt Me! is a Roblox roleplay game where you can hatch eggs, collect pets, trade, decorate houses, and explore with friends."
   },
   {
     keywords: ["brookhaven"],
-    answer: "Brookhaven is a Roblox roleplay game where you can drive cars, own houses, choose jobs, and create stories with other players."
+    answer: "Brookhaven is a Roblox roleplay game. You can drive cars, own houses, choose jobs, and roleplay with other players."
   },
   {
     keywords: ["grow a garden"],
-    answer: "Grow a Garden is a Roblox farming game. Plant seeds, grow crops, harvest them, earn money, and expand your garden!"
-  },
-  {
-    keywords: ["murder mystery", "mm2"],
-    answer: "Murder Mystery 2 is a Roblox mystery game with three roles: Innocent, Sheriff, and Murderer. Innocents survive, the Sheriff tries to stop the Murderer, and the Murderer tries to eliminate everyone."
+    answer: "Grow a Garden is a Roblox farming game where you plant seeds, grow crops, harvest them, and expand your garden."
   },
   {
     keywords: ["doors"],
-    answer: "DOORS is a Roblox horror game where you explore rooms, solve challenges, and avoid dangerous entities. Pay attention to sounds and hiding spots!"
+    answer: "DOORS is a Roblox horror game. Explore rooms, listen for sounds, avoid dangerous entities, and find ways to survive!"
+  },
+  {
+    keywords: ["murder mystery", "mm2"],
+    answer: "Murder Mystery 2 has three roles: Innocent, Sheriff, and Murderer. Innocents survive, the Sheriff tries to stop the Murderer, and the Murderer tries to eliminate everyone."
   },
   {
     keywords: ["obby"],
-    answer: "An obby is an obstacle course! Jump across platforms, dodge traps, avoid falling, and reach the finish."
+    answer: "An obby is an obstacle course in Roblox. Jump over platforms, avoid traps, dodge obstacles, and reach the finish!"
   },
   {
-    keywords: ["avatar", "outfit", "clothes"],
-    answer: "Open the Avatar section on Roblox to customize your character. You can change clothes, accessories, body parts, animations, and more."
+    keywords: ["robux"],
+    answer: "Robux is Roblox's virtual currency. You can purchase it through official Roblox channels or earn it through eligible creator features. Be careful of free Robux scams!"
+  },
+  {
+    keywords: ["avatar", "outfit"],
+    answer: "You can customize your Roblox avatar with shirts, pants, accessories, faces, body parts, and animations in the Avatar section."
   },
   {
     keywords: ["roblox studio", "make a game", "create a game"],
-    answer: "Roblox Studio is the official game creation tool. You can build maps, add parts, create scripts with Luau, test your game, and publish it."
+    answer: "Roblox Studio is Roblox's official game creation tool. You can build worlds, add parts, write Luau scripts, test games, and publish your creations!"
   },
   {
-    keywords: ["lua", "luau", "script"],
-    answer: "Roblox uses Luau, a scripting language based on Lua. Example: print('Hello Roblox!') displays a message in the Output window."
+    keywords: ["luau", "lua", "scripting", "script"],
+    answer: "Roblox uses Luau, a programming language based on Lua. You can use it to create doors, shops, leaderboards, weapons, enemies, and game systems!"
   },
   {
-    keywords: ["leaderboard"],
-    answer: "You can create leaderboards in Roblox Studio using a Folder named leaderstats inside each player's object. Add values such as Coins, Wins, or Level."
+    keywords: ["lag", "fps"],
+    answer: "Try lowering your graphics quality, closing background apps, checking your internet connection, and restarting Roblox to improve performance."
   },
   {
-    keywords: ["obby script", "kill brick"],
-    answer: "In Roblox Studio, add a Script inside a Part and use: script.Parent.Touched:Connect(function(hit) local hum = hit.Parent:FindFirstChildOfClass('Humanoid') if hum then hum.Health = 0 end end)"
-  },
-  {
-    keywords: ["lag", "fps", "slow"],
-    answer: "Try lowering Roblox graphics quality, closing other apps, checking your internet connection, and restarting Roblox to improve performance."
-  },
-  {
-    keywords: ["hacked", "password", "account security"],
-    answer: "Protect your Roblox account with a unique password and 2-step verification. Never share passwords or verification codes. Only log in through the official Roblox website."
+    keywords: ["hacked", "account security", "password"],
+    answer: "Protect your Roblox account! Use a strong unique password, enable 2-step verification, and never share your password or verification codes."
   },
   {
     keywords: ["trade", "trading"],
-    answer: "Some Roblox games have trading systems. Always check item values, use the official trading window, and avoid trust trades."
-  },
-  {
-    keywords: ["premium"],
-    answer: "Roblox Premium is a paid membership with benefits such as a monthly Robux allowance. Check Roblox's official website for current details."
-  },
-  {
-    keywords: ["ban", "banned"],
-    answer: "If Roblox moderates your account, read the moderation notice. You may be able to appeal through Roblox Support."
+    answer: "Some Roblox games have trading systems. Always check item values, use official trading windows, and avoid trust trades."
   },
   {
     keywords: ["hello", "hi", "hey"],
-    answer: "HEYYY! 👋 Welcome to BloxBot! I'm your Roblox helper. What Roblox question do you have?"
+    answer: "HEYYY! 👋 Welcome to BloxBot! Ask me anything about Roblox!"
   },
   {
     keywords: ["who are you", "your name"],
-    answer: "I'm BloxBot 🤖 Your Roblox-only assistant! Ask me about Roblox games, Studio, scripting, Robux, and more."
+    answer: "I'm BloxBot AI 🤖 Your Roblox-only assistant! I help with Roblox games, Studio, scripting, Robux, and more."
+  },
+  {
+    keywords: ["help", "what can you do"],
+    answer: "I can help with Roblox games, Roblox Studio, Luau scripting, Robux safety, avatars, and game development. Ask me a question!"
   }
 ];
 
+function normalize(text) {
+  return text
+    .toLowerCase()
+    .replace(/kill\s*brick/g, "kill brick")
+    .replace(/[^a-z0-9\s]/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
 function getRobloxAnswer(question) {
-  const words = question.toLowerCase().match(/[a-z0-9]+/g) || [];
+  const q = normalize(question);
 
-  if (words.length === 0) {
-    return "Ask me something about Roblox! 🎮";
-  }
+  if (!q) return "Type a Roblox question first! 🎮";
 
-  let bestAnswer = null;
+  let bestMatch = null;
   let bestScore = 0;
 
-  for (const item of robloxKnowledge) {
-    let score = 0;
-
+  for (const item of knowledge) {
     for (const keyword of item.keywords) {
-      const keyWords = keyword.toLowerCase().split(" ");
+      const key = normalize(keyword);
 
-      if (question.toLowerCase().includes(keyword.toLowerCase())) {
-        score += keyWords.length + 2;
-      } else if (keyWords.every(word => words.includes(word))) {
-        score += keyWords.length;
+      if (q.includes(key)) {
+        const score = key.length + 10;
+
+        if (score > bestScore) {
+          bestScore = score;
+          bestMatch = item;
+        }
       }
     }
-
-    if (score > bestScore) {
-      bestScore = score;
-      bestAnswer = item.answer;
-    }
   }
 
-  if (bestAnswer) return bestAnswer;
+  if (bestMatch) return bestMatch.answer;
 
-  return "I don't know that Roblox question yet! 🤔 Try asking about Blox Fruits, Adopt Me, Brookhaven, Robux, Roblox Studio, or scripting.";
+  if (
+    q.includes("roblox") ||
+    q.includes("studio") ||
+    q.includes("game") ||
+    q.includes("player") ||
+    q.includes("part")
+  ) {
+    return "I don't have an answer for that Roblox question yet! Try asking about Roblox Studio, scripting, Blox Fruits, Robux, or game development.";
+  }
+
+  return "I'm BloxBot, a Roblox-only assistant! 🎮 I can help with Roblox games, Studio, scripting, and Robux. Try asking me a Roblox question!";
 }
 
-// Safely display messages
-function escapeHTML(text) {
-  return String(text).replace(/[&<>"']/g, char => ({
-    "&": "&amp;",
-    "<": "&lt;",
-    ">": "&gt;",
-    '"': "&quot;",
-    "'": "&#039;"
-  })[char]);
-}
-
-function sendMessage() {
-  const input = document.getElementById("user-input");
+function addMessage(text, type) {
   const chat = document.getElementById("chat-box");
 
-  if (!input || !chat) {
-    console.error("BloxBot: Check your HTML element IDs!");
-    return;
+  const message = document.createElement("div");
+  message.className = `message ${type}-message`;
+
+  if (type === "bot") {
+    const avatar = document.createElement("div");
+    avatar.className = "avatar";
+    avatar.textContent = "🤖";
+    message.appendChild(avatar);
   }
 
-  const question = input.value.trim();
-  if (!question) return;
+  const bubble = document.createElement("div");
+  bubble.className = "bubble";
+  bubble.textContent = text;
 
-  const answer = getRobloxAnswer(question);
-
-  chat.insertAdjacentHTML("beforeend", `
-    <div class="user-message">
-      <strong>You:</strong> ${escapeHTML(question)}
-    </div>
-    <div class="bot-message">
-      <strong>🤖 BloxBot:</strong> ${escapeHTML(answer)}
-    </div>
-  `);
-
-  input.value = "";
+  message.appendChild(bubble);
+  chat.appendChild(message);
   chat.scrollTop = chat.scrollHeight;
 }
 
-// Press Enter to send
+function sendMessage(question) {
+  const input = document.getElementById("user-input");
+  const text = (question || input.value).trim();
+
+  if (!text) return;
+
+  addMessage(text, "user");
+  input.value = "";
+
+  const answer = getRobloxAnswer(text);
+
+  setTimeout(() => {
+    addMessage(answer, "bot");
+  }, 250);
+}
+
 document.addEventListener("DOMContentLoaded", () => {
+  const form = document.getElementById("chat-form");
   const input = document.getElementById("user-input");
 
-  if (input) {
-    input.addEventListener("keydown", event => {
-      if (event.key === "Enter") sendMessage();
+  form.addEventListener("submit", event => {
+    event.preventDefault();
+    sendMessage();
+  });
+
+  document.querySelectorAll(".suggestions button").forEach(button => {
+    button.addEventListener("click", () => {
+      sendMessage(button.dataset.question);
     });
-  }
+  });
 });
